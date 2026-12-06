@@ -6,6 +6,7 @@ use App\Models\Barbershop;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class BarbershopController extends Controller
 {
@@ -97,4 +98,37 @@ class BarbershopController extends Controller
             ->route('barber.dashboard')
             ->with('success', 'Barbearia cadastrada com sucesso!');
     }
+
+            /**
+         * Atualiza a foto da barbearia.
+         */
+        public function updatePhoto(Request $request)
+        {
+            $request->validate([
+                'photo' => ['required', 'image', 'max:2048'],
+            ]);
+
+            // Busca somente a barbearia pertencente ao barbeiro autenticado.
+            $barbershop = Auth::user()->barbershopsOwned()->firstOrFail();
+
+            // Guarda o caminho da foto anterior.
+            $oldPhoto = $barbershop->photo;
+
+            // Armazena a nova foto.
+            $newPhoto = $request->file('photo')
+                ->store('barbershops', 'public');
+
+            // Atualiza o cadastro.
+            $barbershop->photo = $newPhoto;
+            $barbershop->save();
+
+            // Remove a foto anterior após salvar a nova.
+            if ($oldPhoto) {
+                Storage::disk('public')->delete($oldPhoto);
+            }
+
+            return redirect()
+                ->route('barber.dashboard')
+                ->with('success', 'Foto da barbearia atualizada com sucesso!');
+        }
 }
