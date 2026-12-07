@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BarbershopMember;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,15 +14,43 @@ class BarbershopMemberController extends Controller
      */
     public function index()
     {
-        $barbershop = Auth::user()
-            ->barbershopsOwned()
-            ->firstOrFail();
+        $user = Auth::user();
 
+        // Verifica se o usuário é o dono da barbearia.
+        $barbershop = $user->barbershopsOwned()->first();
+
+        $isOwner = $barbershop !== null;
+
+        // Se não for dono, procura a equipe da qual participa.
+        if (!$barbershop) {
+            $membership = $user->barbershopMemberships()
+                ->with('barbershop')
+                ->where('status', 'accepted')
+                ->first();
+
+            $barbershop = $membership?->barbershop;
+        }
+
+        // Se não encontrar uma barbearia, retorna ao painel.
+        if (!$barbershop) {
+            return redirect()
+                ->route('barber.dashboard')
+                ->with('error', 'Você ainda não faz parte de uma equipe.');
+        }
+
+        // Busca o expediente do barbeiro autenticado.
+        $barberShift = $user->barberShifts()
+            ->whereIn('status', ['active', 'paused'])
+            ->latest('started_at')
+            ->first();
+
+        // Busca os membros aceitos da barbearia.
         $members = $barbershop->members()
             ->with('user')
             ->where('status', 'accepted')
             ->get();
 
+        // Busca os convites pendentes.
         $pendingInvitations = $barbershop->members()
             ->with('user')
             ->where('status', 'pending')
@@ -30,7 +59,9 @@ class BarbershopMemberController extends Controller
         return view('barber.team', compact(
             'barbershop',
             'members',
-            'pendingInvitations'
+            'pendingInvitations',
+            'isOwner',
+            'barberShift'
         ));
     }
 
@@ -39,6 +70,7 @@ class BarbershopMemberController extends Controller
      */
     public function invite(Request $request)
     {
+        // Somente o dono pode enviar convites.
         $barbershop = Auth::user()
             ->barbershopsOwned()
             ->firstOrFail();
@@ -47,10 +79,7 @@ class BarbershopMemberController extends Controller
             'email' => ['required', 'email'],
         ]);
 
-        $barber = \App\Models\User::where(
-            'email',
-            $validated['email']
-        )
+        $barber = User::where('email', $validated['email'])
             ->where('role', 'barber')
             ->first();
 
@@ -86,9 +115,94 @@ class BarbershopMemberController extends Controller
             'status' => 'pending',
         ]);
 
+        return back()->with('success', 'Convite enviado com sucesso!');
+    }
+
+    /**
+     * Exibe os convites recebidos pelo barbeiro.
+     */
+    public function receivedInvitations()
+    {
+        $invitations = BarbershopMember::with([
+            'barbershop',
+            'inviter',
+        ])
+            ->where('user_id', Auth::id())
+            ->where('status', 'pending')
+            ->latest()
+            ->get();
+
+        return view('barber.invitations', compact('invitations'));
+    }
+
+    /**
+     * Aceita um convite.
+     */
+    public function accept(int $invitationId)
+    {
+        $invitation = BarbershopMember::where('id', $invitationId)
+            ->where('user_id', Auth::id())
+            ->where('status', 'pending')
+            ->firstOrFail();
+
+        $alreadyMember = BarbershopMember::where('user_id', Auth::id())
+            ->where('status', 'accepted')
+            ->exists();
+
+        if ($alreadyMember) {
+            return back()->with(
+                'error',
+                'Você já faz parte de uma equipe. Não é possível aceitar outro convite.'
+            );
+        }
+
+        $invitation->update([
+            'status' => 'accepted',
+            'responded_at' => now(),
+        ]);
+
         return back()->with(
             'success',
-            'Convite enviado com sucesso!'
+            'Convite aceito! Você agora faz parte da equipe.'
         );
+    }
+
+    /**
+     * Recusa um convite.
+     */
+    public function decline(int $invitationId)
+    {
+        $invitation = BarbershopMember::where('id', $invitationId)
+            ->where('user_id', Auth::id())
+            ->where('status', 'pending')
+            ->firstOrFail();
+
+        $invitation->update([
+            'status' => 'declined',
+            'responded_at' => now(),
+        ]);
+
+        return back()->with('success', 'Convite recusado.');
+    }
+
+    /**
+     * Exibe a barbearia da qual o barbeiro é membro.
+     */
+    public function myBarbershop()
+    {
+        $membership = BarbershopMember::with('barbershop')
+            ->where('user_id', Auth::id())
+            ->where('status', 'accepted')
+            ->first();
+
+        if (!$membership) {
+            return redirect()
+                ->route('barber.dashboard')
+                ->with('error', 'Você ainda não faz parte de uma equipe.');
+        }
+
+        $barbershop = $membership->barbershop;
+
+        return view('barber.my-barbershop', compact('barbershop'));
     }
 }

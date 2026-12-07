@@ -18,10 +18,16 @@ class ClientDashboardController extends Controller
         $clientNeighborhood = Str::lower(Str::ascii(trim($client->neighborhood ?? '')));
 
         // Busca barbeiros com expediente ativo ou em pausa.
+        // Também conta os clientes aguardando em cada expediente.
         $barbershops = Barbershop::with([
             'barberShifts' => function ($query) {
                 $query->whereIn('status', ['active', 'paused'])
                     ->with('barber')
+                    ->withCount([
+                        'queueEntries as waiting_count' => function ($queueQuery) {
+                            $queueQuery->whereIn('status', ['waiting', 'skipped']);
+                        },
+                    ])
                     ->latest('started_at');
             },
         ])->get();

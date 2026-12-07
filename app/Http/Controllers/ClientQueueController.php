@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BarberShift;
 use App\Models\QueueEntry;
 use App\Models\Service;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -45,6 +46,20 @@ class ClientQueueController extends Controller
 
         $result = DB::transaction(function () use ($validated, $shiftId) {
 
+            // Bloqueia o registro do cliente durante esta operação.
+            User::whereKey(Auth::id())
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            // Verifica se o cliente já está em alguma fila ativa.
+            $alreadyInQueue = QueueEntry::where('client_id', Auth::id())
+                ->whereIn('status', ['waiting', 'in_service', 'skipped'])
+                ->exists();
+
+            if ($alreadyInQueue) {
+                return 'already_in_queue';
+            }
+
             $barberShift = BarberShift::whereKey($shiftId)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -60,15 +75,6 @@ class ClientQueueController extends Controller
 
             if (!$service) {
                 return 'invalid_service';
-            }
-
-            $alreadyInQueue = QueueEntry::where('barber_shift_id', $barberShift->id)
-                ->where('client_id', Auth::id())
-                ->whereIn('status', ['waiting', 'in_service', 'skipped'])
-                ->exists();
-
-            if ($alreadyInQueue) {
-                return 'already_in_queue';
             }
 
             $lastPosition = QueueEntry::where('barber_shift_id', $barberShift->id)
@@ -97,7 +103,7 @@ class ClientQueueController extends Controller
         }
 
         if ($result === 'already_in_queue') {
-            return back()->with('error', 'Você já está na fila deste barbeiro.');
+            return back()->with('error', 'Você já está em uma fila. Saia da fila atual antes de entrar em outra.');
         }
 
         return redirect()->route('client.dashboard')

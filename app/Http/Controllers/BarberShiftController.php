@@ -3,11 +3,39 @@
 namespace App\Http\Controllers;
 
 use App\Models\BarberShift;
+use App\Models\BarbershopMember;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class BarberShiftController extends Controller
 {
+    /**
+     * Localiza a barbearia à qual o barbeiro pertence.
+     */
+    private function getBarbershop()
+    {
+        $user = Auth::user();
+
+        // Verifica se é dono da barbearia.
+        $barbershop = $user->barbershopsOwned()->first();
+
+        if ($barbershop) {
+            return $barbershop;
+        }
+
+        // Caso não seja dono, procura um vínculo aceito.
+        $membership = BarbershopMember::where('user_id', $user->id)
+            ->where('status', 'accepted')
+            ->with('barbershop')
+            ->first();
+
+        if (!$membership || !$membership->barbershop) {
+            abort(403, 'Você não pertence a uma barbearia.');
+        }
+
+        return $membership->barbershop;
+    }
+
     /**
      * Inicia um novo expediente.
      */
@@ -15,11 +43,11 @@ class BarberShiftController extends Controller
     {
         $user = Auth::user();
 
-        $barbershop = $user->barbershopsOwned()->firstOrFail();
+        $barbershop = $this->getBarbershop();
 
         $existingShift = BarberShift::where('barber_id', $user->id)
             ->whereIn('status', ['active', 'paused'])
-            ->first();
+            ->exists();
 
         if ($existingShift) {
             return redirect()->route('barber.dashboard')
@@ -80,9 +108,7 @@ class BarberShiftController extends Controller
      */
     public function finish()
     {
-        $user = Auth::user();
-
-        $shift = BarberShift::where('barber_id', $user->id)
+        $shift = BarberShift::where('barber_id', Auth::id())
             ->whereIn('status', ['active', 'paused'])
             ->firstOrFail();
 
