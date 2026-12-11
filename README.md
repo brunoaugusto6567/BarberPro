@@ -12,13 +12,14 @@ A aplicação permite que barbearias gerenciem seus serviços, barbeiros e filas
 - Bruno Perdomo — Nº 06
 - Francisco Kauê — Nº 17
 
-**Ambiente de desenvolvimento:** Windows e Linux
+**Ambientes de desenvolvimento:** Windows e Linux
 
-**Execução:** Servidor local com Apache
+**Execução:** Servidor local
 
 ## Funcionalidades
 
 ### Área do Cliente
+
 - Cadastro e autenticação de usuários.
 - Edição das informações do perfil.
 - Consulta de barbearias disponíveis.
@@ -31,6 +32,7 @@ A aplicação permite que barbearias gerenciem seus serviços, barbeiros e filas
 - Avaliação do atendimento realizado.
 
 ### Área do Barbeiro
+
 - Cadastro e gerenciamento de barbearia.
 - Edição das informações do estabelecimento.
 - Cadastro, edição e gerenciamento de serviços.
@@ -44,78 +46,71 @@ A aplicação permite que barbearias gerenciem seus serviços, barbeiros e filas
 
 ## Tecnologias Utilizadas
 
-- **PHP:** Linguagem de programação utilizada no desenvolvimento.
+- **PHP:** Linguagem de programação.
 - **Laravel:** Framework utilizado na estruturação da aplicação.
 - **MySQL:** Sistema de gerenciamento de banco de dados.
 - **HTML5:** Estruturação das páginas.
 - **CSS3:** Estilização da interface.
-- **JavaScript:** Recursos de interação da aplicação.
-- **Tailwind CSS:** Framework CSS utilizado na interface.
+- **JavaScript:** Recursos de interação.
+- **Tailwind CSS:** Framework CSS.
 - **Blade:** Sistema de templates do Laravel.
-- **Vite:** Ferramenta de compilação dos recursos visuais.
+- **Vite:** Compilação dos recursos visuais.
 - **Git e GitHub:** Controle de versão e armazenamento do código-fonte.
 
 ## Requisitos para Instalação
 
-Antes de instalar o projeto, verifique se a máquina possui:
-
-- Sistema operacional Windows ou Linux.
 - PHP 8.3 ou superior.
 - Composer.
 - Node.js e npm.
 - MySQL.
-- Apache.
 - Git.
 - Navegador atualizado.
 
+---
+
+# Instalação e Execução
+
+## Windows
+
 No Windows, recomenda-se utilizar o Laragon para configurar o ambiente de desenvolvimento.
 
-## Instalação e Execução
+### 1. Instalar e iniciar o ambiente
 
-### 1. Clonar o repositório
+Instale e abra o Laragon.
+
+Clique em **Start All** para iniciar os serviços Apache e MySQL.
+
+### 2. Clonar o repositório
+
+Abra o terminal e execute:
 
 ```bash
+cd C:\laragon\www
 git clone https://github.com/brunoaugusto6567/BarberPro.git
 ```
 
-### 2. Acessar a pasta do projeto
+### 3. Acessar a pasta do projeto
 
-No Windows:
-
-```powershell
+```bash
 cd C:\laragon\www\BarberPro
 ```
 
-No Linux:
-
-```bash
-cd BarberPro
-```
-
-### 3. Instalar as dependências
+### 4. Instalar as dependências
 
 ```bash
 composer install
 npm install
 ```
 
-### 4. Configurar o ambiente
+### 5. Configurar o ambiente
 
-Crie o arquivo `.env`.
-
-No Windows:
+Crie o arquivo `.env`:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-No Linux:
-
-```bash
-cp .env.example .env
-```
-
-Configure as informações do ambiente:
+Configure as informações no arquivo `.env`:
 
 ```env
 APP_NAME=BarberPro
@@ -131,17 +126,17 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-### 5. Criar o banco de dados
+### 6. Criar o banco de dados
 
-Acesse o MySQL e execute:
+Acesse o MySQL pelo Laragon e execute:
 
 ```sql
 CREATE DATABASE barberpro CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-### 6. Preparar a aplicação
+### 7. Preparar a aplicação
 
-Execute os comandos:
+Execute:
 
 ```bash
 php artisan key:generate
@@ -149,130 +144,148 @@ php artisan migrate
 php artisan storage:link
 ```
 
-### 7. Configurar o Apache no Windows com Laragon
+### 8. Executar a aplicação
 
-Instale e abra o Laragon.
+Abra dois terminais na pasta do projeto.
 
-Clique em **Start All** para iniciar os serviços Apache e MySQL.
-
-O projeto deve estar dentro da pasta:
-
-```text
-C:\laragon\www\BarberPro
-```
-
-Configure o Apache para utilizar como diretório público:
-
-```text
-C:/laragon/www/BarberPro/public
-```
-
-Exemplo de VirtualHost:
-
-```apache
-<VirtualHost *:80>
-    ServerName barberpro.test
-    DocumentRoot "C:/laragon/www/BarberPro/public"
-
-    <Directory "C:/laragon/www/BarberPro/public">
-        AllowOverride All
-        Require all granted
-    </Directory>
-</VirtualHost>
-```
-
-Reinicie os serviços do Laragon e acesse:
-
-```text
-http://barberpro.test
-```
-
-### 8. Configurar o Apache no Linux
-
-Crie o arquivo de configuração:
-
-```bash
-sudo nano /etc/apache2/sites-available/barberpro.conf
-```
-
-Adicione:
-
-```apache
-<VirtualHost *:80>
-    ServerName barberpro.local
-    DocumentRoot /var/www/BarberPro/public
-
-    <Directory /var/www/BarberPro/public>
-        AllowOverride All
-        Require all granted
-    </Directory>
-
-    ErrorLog ${APACHE_LOG_DIR}/barberpro-error.log
-    CustomLog ${APACHE_LOG_DIR}/barberpro-access.log combined
-</VirtualHost>
-```
-
-Ative o módulo de reescrita e o site:
-
-```bash
-sudo a2enmod rewrite
-sudo a2ensite barberpro.conf
-sudo systemctl restart apache2
-```
-
-Adicione ao arquivo `/etc/hosts`:
-
-```text
-127.0.0.1 barberpro.local
-```
-
-Configure as permissões necessárias:
-
-```bash
-sudo chown -R www-data:www-data storage bootstrap/cache
-sudo chmod -R 775 storage bootstrap/cache
-```
-
-Acesse:
-
-```text
-http://barberpro.local
-```
-
-### 9. Compilar os recursos visuais
-
-```bash
-npm run build
-```
-
-### 10. Executar em ambiente de desenvolvimento
-
-Em um terminal, execute:
+No primeiro terminal:
 
 ```bash
 php artisan serve
 ```
 
-Em outro terminal, execute:
+No segundo terminal:
 
 ```bash
 npm run dev
 ```
 
-A aplicação ficará disponível em:
+Acesse pelo navegador:
 
-```text
-http://127.0.0.1:8000
+[http://127.0.0.1:8000](http://127.0.0.1:8000)
+
+---
+
+## Linux
+
+No Linux, a aplicação será executada localmente utilizando o servidor de desenvolvimento do Laravel.
+
+### 1. Instalar os requisitos
+
+Em distribuições baseadas no Ubuntu, execute:
+
+```bash
+sudo apt update
+sudo apt install apache2 mysql-server git composer php php-cli php-mysql php-mbstring php-xml php-curl php-zip php-bcmath unzip
 ```
 
-## Repositório
+Instale também o Node.js e o npm, caso ainda não estejam disponíveis.
 
-O código-fonte do projeto está disponível publicamente no GitHub:
+### 2. Clonar o repositório
 
-https://github.com/brunoaugusto6567/BarberPro
+```bash
+git clone https://github.com/brunoaugusto6567/BarberPro.git
+```
+
+### 3. Acessar a pasta do projeto
+
+```bash
+cd BarberPro
+```
+
+### 4. Instalar as dependências
+
+```bash
+composer install
+npm install
+```
+
+### 5. Configurar o ambiente
+
+Crie o arquivo `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Configure as informações no arquivo `.env`:
+
+```env
+APP_NAME=BarberPro
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=barberpro
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 6. Criar o banco de dados
+
+Acesse o MySQL:
+
+```bash
+sudo mysql
+```
+
+Execute:
+
+```sql
+CREATE DATABASE barberpro CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+EXIT;
+```
+
+### 7. Preparar a aplicação
+
+Execute:
+
+```bash
+php artisan key:generate
+php artisan migrate
+php artisan storage:link
+```
+
+Configure as permissões necessárias:
+
+```bash
+sudo chown -R $USER:www-data storage bootstrap/cache
+sudo chmod -R 775 storage bootstrap/cache
+```
+
+### 8. Executar a aplicação
+
+Abra dois terminais na pasta do projeto.
+
+No primeiro terminal:
+
+```bash
+php artisan serve
+```
+
+No segundo terminal:
+
+```bash
+npm run dev
+```
+
+Acesse pelo navegador:
+
+[http://127.0.0.1:8000](http://127.0.0.1:8000)
+
+---
 
 ## Considerações Finais
 
 O BarberPro foi desenvolvido com o objetivo de aplicar conhecimentos de desenvolvimento web, programação com PHP, utilização do framework Laravel e gerenciamento de banco de dados.
 
 O projeto também permite praticar conceitos de autenticação, controle de acesso, operações de cadastro, edição e exclusão de informações, gerenciamento de equipes e organização de filas de atendimento.
+
+## Repositório
+
+O código-fonte do projeto está disponível publicamente no GitHub:
+
+[https://github.com/brunoaugusto6567/BarberPro](https://github.com/brunoaugusto6567/BarberPro)
