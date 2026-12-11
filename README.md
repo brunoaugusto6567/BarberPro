@@ -1,190 +1,128 @@
-# 💈 BarberPro
+# BarberPro
 
-**Gestão • Fila • Estilo**
+Sistema web de gerenciamento de barbearias desenvolvido como projeto acadêmico utilizando o framework Laravel.
 
-## 📌 Sobre o Projeto
+A aplicação permite que barbearias gerenciem seus serviços, barbeiros e filas de atendimento, enquanto os clientes podem localizar estabelecimentos, escolher um barbeiro e acompanhar sua posição na fila.
 
-O **BarberPro** é um sistema web desenvolvido para facilitar o gerenciamento de barbearias e organizar o atendimento de clientes.
+## Identificação do Projeto
 
-A plataforma conecta clientes e barbeiros, permitindo consultar estabelecimentos, visualizar profissionais, acompanhar filas de atendimento e gerenciar os serviços oferecidos.
+**Projeto:** BarberPro
 
-### Principais funcionalidades
+**Integrantes:**
+- Bruno Perdomo — Nº 06
+- Francisco Kauê — Nº 17
 
-#### 👤 Clientes
-- Cadastro e login.
-- Edição do perfil.
-- Busca por barbearias disponíveis na região.
-- Visualização dos profissionais e serviços.
+**Ambiente de desenvolvimento:** Windows e Linux
+
+**Execução:** Servidor local com Apache
+
+## Funcionalidades
+
+### Área do Cliente
+- Cadastro e autenticação de usuários.
+- Edição das informações do perfil.
+- Consulta de barbearias disponíveis.
+- Visualização de informações dos estabelecimentos.
+- Escolha de barbeiros com expediente ativo.
+- Visualização dos serviços disponíveis.
 - Entrada na fila de atendimento.
 - Acompanhamento da posição na fila.
-- Avaliação do atendimento após sua conclusão.
+- Cancelamento da participação na fila.
+- Avaliação do atendimento realizado.
 
-#### ✂️ Barbeiros
-- Cadastro e gerenciamento da barbearia.
-- Personalização das informações do estabelecimento.
-- Cadastro e gerenciamento de serviços.
-- Gerenciamento da equipe de profissionais.
-- Envio e recebimento de convites.
-- Controle de horários e turnos de trabalho.
+### Área do Barbeiro
+- Cadastro e gerenciamento de barbearia.
+- Edição das informações do estabelecimento.
+- Cadastro, edição e gerenciamento de serviços.
+- Gerenciamento de equipe.
+- Envio e recebimento de convites para participar de uma barbearia.
+- Início, pausa, retomada e encerramento do expediente.
 - Gerenciamento da fila de atendimento.
-- Pausa e encerramento do expediente.
-- Visualização das avaliações recebidas.
+- Organização da ordem dos clientes.
+- Finalização de atendimentos.
+- Consulta às avaliações recebidas.
 
-## 👥 Integrantes
+## Tecnologias Utilizadas
 
-- **Bruno Perdomo** — Nº 06
-- **Francisco Kauê** — Nº 17
+- **PHP:** Linguagem de programação utilizada no desenvolvimento.
+- **Laravel:** Framework utilizado na estruturação da aplicação.
+- **MySQL:** Sistema de gerenciamento de banco de dados.
+- **HTML5:** Estruturação das páginas.
+- **CSS3:** Estilização da interface.
+- **JavaScript:** Recursos de interação da aplicação.
+- **Tailwind CSS:** Framework CSS utilizado na interface.
+- **Blade:** Sistema de templates do Laravel.
+- **Vite:** Ferramenta de compilação dos recursos visuais.
+- **Git e GitHub:** Controle de versão e armazenamento do código-fonte.
 
-## 🛠️ Tecnologias Utilizadas
+## Requisitos para Instalação
 
-| Tecnologia | Utilização |
-|---|---|
-| PHP 8.3 | Linguagem de programação |
-| Laravel 13 | Framework backend |
-| MySQL 8.4 | Banco de dados |
-| HTML5 | Estrutura das páginas |
-| CSS3 | Estilização |
-| JavaScript | Interatividade |
-| Tailwind CSS | Estilização da interface |
-| Vite | Gerenciamento dos recursos frontend |
+Antes de instalar o projeto, verifique se a máquina possui:
 
-## ⚙️ Pré-requisitos
-
-Antes de executar o projeto, é necessário ter instalado:
-
-- PHP 8.3 ou compatível com o projeto.
+- Sistema operacional Windows ou Linux.
+- PHP 8.3 ou superior.
 - Composer.
-- Node.js 20 ou superior.
-- NPM.
-- MySQL 8.4 ou compatível.
+- Node.js e npm.
+- MySQL.
+- Apache.
 - Git.
 - Navegador atualizado.
 
-### Windows
-Recomenda-se utilizar o **Laragon**, que facilita a configuração do PHP e MySQL.
+No Windows, recomenda-se utilizar o Laragon para configurar o ambiente de desenvolvimento.
 
-### Linux
-Recomenda-se utilizar uma distribuição baseada em Ubuntu ou Debian, com PHP, Composer, Node.js, NPM e MySQL instalados.
+## Instalação e Execução
 
-## 📥 Como baixar o projeto
-
-### 🪟 Windows — Utilizando Laragon
-
-1. Instale o Git e o Laragon.
-2. Abra o Laragon.
-3. Clique em **Start All** para iniciar os serviços.
-4. Abra o terminal do Laragon.
-5. Entre na pasta `www`:
-
-```bash
-cd C:\laragon\www
-```
-
-6. Clone o repositório:
+### 1. Clonar o repositório
 
 ```bash
 git clone https://github.com/brunoaugusto6567/BarberPro.git
 ```
 
-7. Entre na pasta do projeto:
+### 2. Acessar a pasta do projeto
+
+No Windows:
+
+```powershell
+cd C:\laragon\www\BarberPro
+```
+
+No Linux:
 
 ```bash
 cd BarberPro
 ```
 
-O projeto ficará localizado em:
-
-```text
-C:\laragon\www\BarberPro
-```
-
-### 🐧 Linux — Utilizando Apache
-
-1. Instale as ferramentas necessárias.
-2. Abra o terminal.
-3. Acesse a pasta `/var/www/html`:
-
-```bash
-cd /var/www/html
-```
-
-4. Clone o repositório:
-
-```bash
-sudo git clone https://github.com/brunoaugusto6567/BarberPro.git
-```
-
-5. Entre na pasta:
-
-```bash
-cd BarberPro
-```
-
-6. Ajuste a propriedade dos arquivos para seu usuário:
-
-```bash
-sudo chown -R "$USER":"$USER" BarberPro
-```
-
-O projeto ficará localizado em:
-
-```text
-/var/www/html/BarberPro
-```
-
-## 🚀 Como executar o projeto
-
-Os próximos passos devem ser realizados dentro da pasta `BarberPro`, tanto no Windows quanto no Linux.
-
-### 1. Instalar as dependências
-
-Instale as dependências do PHP:
+### 3. Instalar as dependências
 
 ```bash
 composer install
-```
-
-Instale as dependências do JavaScript:
-
-```bash
 npm install
 ```
 
-### 2. Configurar o arquivo de ambiente
+### 4. Configurar o ambiente
 
-Crie uma cópia do arquivo `.env.example` com o nome `.env`.
+Crie o arquivo `.env`.
 
-**Windows PowerShell:**
+No Windows:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-**Linux:**
+No Linux:
 
 ```bash
 cp .env.example .env
 ```
 
-### 3. Gerar a chave da aplicação
-
-Execute:
-
-```bash
-php artisan key:generate
-```
-
-### 4. Configurar o banco de dados
-
-Crie um banco de dados MySQL com o nome:
-
-```text
-barberpro
-```
-
-Depois, abra o arquivo `.env` e configure as informações de conexão:
+Configure as informações do ambiente:
 
 ```env
+APP_NAME=BarberPro
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -193,78 +131,148 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Caso seu MySQL utilize outro usuário ou senha, altere os valores correspondentes.
+### 5. Criar o banco de dados
 
-### 5. Executar as migrations
+Acesse o MySQL e execute:
 
-Com o banco de dados criado e configurado, execute:
-
-```bash
-php artisan migrate
+```sql
+CREATE DATABASE barberpro CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-Esse comando cria as tabelas necessárias para o funcionamento do sistema.
+### 6. Preparar a aplicação
 
-### 6. Criar o link de armazenamento
-
-Execute:
+Execute os comandos:
 
 ```bash
+php artisan key:generate
+php artisan migrate
 php artisan storage:link
 ```
 
-Esse comando permite acessar os arquivos enviados para o armazenamento público da aplicação.
+### 7. Configurar o Apache no Windows com Laragon
 
-### 7. Iniciar o projeto
+Instale e abra o Laragon.
 
-Abra dois terminais na pasta do projeto.
+Clique em **Start All** para iniciar os serviços Apache e MySQL.
 
-**Terminal 1 — Servidor Laravel:**
+O projeto deve estar dentro da pasta:
+
+```text
+C:\laragon\www\BarberPro
+```
+
+Configure o Apache para utilizar como diretório público:
+
+```text
+C:/laragon/www/BarberPro/public
+```
+
+Exemplo de VirtualHost:
+
+```apache
+<VirtualHost *:80>
+    ServerName barberpro.test
+    DocumentRoot "C:/laragon/www/BarberPro/public"
+
+    <Directory "C:/laragon/www/BarberPro/public">
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+
+Reinicie os serviços do Laragon e acesse:
+
+```text
+http://barberpro.test
+```
+
+### 8. Configurar o Apache no Linux
+
+Crie o arquivo de configuração:
+
+```bash
+sudo nano /etc/apache2/sites-available/barberpro.conf
+```
+
+Adicione:
+
+```apache
+<VirtualHost *:80>
+    ServerName barberpro.local
+    DocumentRoot /var/www/BarberPro/public
+
+    <Directory /var/www/BarberPro/public>
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/barberpro-error.log
+    CustomLog ${APACHE_LOG_DIR}/barberpro-access.log combined
+</VirtualHost>
+```
+
+Ative o módulo de reescrita e o site:
+
+```bash
+sudo a2enmod rewrite
+sudo a2ensite barberpro.conf
+sudo systemctl restart apache2
+```
+
+Adicione ao arquivo `/etc/hosts`:
+
+```text
+127.0.0.1 barberpro.local
+```
+
+Configure as permissões necessárias:
+
+```bash
+sudo chown -R www-data:www-data storage bootstrap/cache
+sudo chmod -R 775 storage bootstrap/cache
+```
+
+Acesse:
+
+```text
+http://barberpro.local
+```
+
+### 9. Compilar os recursos visuais
+
+```bash
+npm run build
+```
+
+### 10. Executar em ambiente de desenvolvimento
+
+Em um terminal, execute:
 
 ```bash
 php artisan serve
 ```
 
-**Terminal 2 — Vite:**
+Em outro terminal, execute:
 
 ```bash
 npm run dev
 ```
 
-### 8. Acessar a aplicação
-
-Abra o navegador e acesse:
+A aplicação ficará disponível em:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-Ou:
+## Repositório
 
-```text
-http://localhost:8000
-```
+O código-fonte do projeto está disponível publicamente no GitHub:
 
-**Observação:** o comando `php artisan serve` inicia o servidor de desenvolvimento do Laravel na porta 8000. Portanto, não é necessário configurar um domínio local no Apache para seguir esse procedimento.
+https://github.com/brunoaugusto6567/BarberPro
 
-## 🎨 Identidade Visual
+## Considerações Finais
 
-O BarberPro possui uma identidade visual própria, baseada em tons de azul, transmitindo profissionalismo e modernidade.
+O BarberPro foi desenvolvido com o objetivo de aplicar conhecimentos de desenvolvimento web, programação com PHP, utilização do framework Laravel e gerenciamento de banco de dados.
 
-A interface conta com:
-
-- Tema claro e escuro.
-- Layout responsivo.
-- Painéis específicos para clientes e barbeiros.
-- Navegação organizada.
-- Logo e identidade visual próprias.
-
-## 📊 Status do Projeto
-
-**Em desenvolvimento.**
-
-O projeto está em constante evolução, recebendo melhorias e novas funcionalidades.
-
----
-
-**BarberPro — Mais organização para barbearias, mais praticidade para clientes.**
+O projeto também permite praticar conceitos de autenticação, controle de acesso, operações de cadastro, edição e exclusão de informações, gerenciamento de equipes e organização de filas de atendimento.
