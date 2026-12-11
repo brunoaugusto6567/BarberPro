@@ -1,58 +1,270 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💈 BarberPro
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Gestão • Fila • Estilo**
 
-## About Laravel
+## 📌 Sobre o Projeto
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+O **BarberPro** é um sistema web desenvolvido para facilitar o gerenciamento de barbearias e organizar o atendimento de clientes.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+A plataforma conecta clientes e barbeiros, permitindo consultar estabelecimentos, visualizar profissionais, acompanhar filas de atendimento e gerenciar os serviços oferecidos.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Principais funcionalidades
 
-## Learning Laravel
+#### 👤 Clientes
+- Cadastro e login.
+- Edição do perfil.
+- Busca por barbearias disponíveis na região.
+- Visualização dos profissionais e serviços.
+- Entrada na fila de atendimento.
+- Acompanhamento da posição na fila.
+- Avaliação do atendimento após sua conclusão.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+#### ✂️ Barbeiros
+- Cadastro e gerenciamento da barbearia.
+- Personalização das informações do estabelecimento.
+- Cadastro e gerenciamento de serviços.
+- Gerenciamento da equipe de profissionais.
+- Envio e recebimento de convites.
+- Controle de horários e turnos de trabalho.
+- Gerenciamento da fila de atendimento.
+- Pausa e encerramento do expediente.
+- Visualização das avaliações recebidas.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 👥 Integrantes
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **Bruno Perdomo** — Nº 06
+- **Francisco Kauê** — Nº 17
 
-## Agentic Development
+## 🛠️ Tecnologias Utilizadas
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Tecnologia | Utilização |
+|---|---|
+| PHP 8.3 | Linguagem de programação |
+| Laravel 13 | Framework backend |
+| MySQL 8.4 | Banco de dados |
+| HTML5 | Estrutura das páginas |
+| CSS3 | Estilização |
+| JavaScript | Interatividade |
+| Tailwind CSS | Estilização da interface |
+| Vite | Gerenciamento dos recursos frontend |
+
+## ⚙️ Pré-requisitos
+
+Antes de executar o projeto, é necessário ter instalado:
+
+- PHP 8.3 ou compatível com o projeto.
+- Composer.
+- Node.js 20 ou superior.
+- NPM.
+- MySQL 8.4 ou compatível.
+- Git.
+- Navegador atualizado.
+
+### Windows
+Recomenda-se utilizar o **Laragon**, que facilita a configuração do PHP e MySQL.
+
+### Linux
+Recomenda-se utilizar uma distribuição baseada em Ubuntu ou Debian, com PHP, Composer, Node.js, NPM e MySQL instalados.
+
+## 📥 Como baixar o projeto
+
+### 🪟 Windows — Utilizando Laragon
+
+1. Instale o Git e o Laragon.
+2. Abra o Laragon.
+3. Clique em **Start All** para iniciar os serviços.
+4. Abra o terminal do Laragon.
+5. Entre na pasta `www`:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cd C:\laragon\www
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+6. Clone o repositório:
 
-## Contributing
+```bash
+git clone https://github.com/brunoaugusto6567/BarberPro.git
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+7. Entre na pasta do projeto:
 
-## Code of Conduct
+```bash
+cd BarberPro
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+O projeto ficará localizado em:
 
-## Security Vulnerabilities
+```text
+C:\laragon\www\BarberPro
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 🐧 Linux — Utilizando Apache
 
-## License
+1. Instale as ferramentas necessárias.
+2. Abra o terminal.
+3. Acesse a pasta `/var/www/html`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+cd /var/www/html
+```
+
+4. Clone o repositório:
+
+```bash
+sudo git clone https://github.com/brunoaugusto6567/BarberPro.git
+```
+
+5. Entre na pasta:
+
+```bash
+cd BarberPro
+```
+
+6. Ajuste a propriedade dos arquivos para seu usuário:
+
+```bash
+sudo chown -R "$USER":"$USER" BarberPro
+```
+
+O projeto ficará localizado em:
+
+```text
+/var/www/html/BarberPro
+```
+
+## 🚀 Como executar o projeto
+
+Os próximos passos devem ser realizados dentro da pasta `BarberPro`, tanto no Windows quanto no Linux.
+
+### 1. Instalar as dependências
+
+Instale as dependências do PHP:
+
+```bash
+composer install
+```
+
+Instale as dependências do JavaScript:
+
+```bash
+npm install
+```
+
+### 2. Configurar o arquivo de ambiente
+
+Crie uma cópia do arquivo `.env.example` com o nome `.env`.
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux:**
+
+```bash
+cp .env.example .env
+```
+
+### 3. Gerar a chave da aplicação
+
+Execute:
+
+```bash
+php artisan key:generate
+```
+
+### 4. Configurar o banco de dados
+
+Crie um banco de dados MySQL com o nome:
+
+```text
+barberpro
+```
+
+Depois, abra o arquivo `.env` e configure as informações de conexão:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=barberpro
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Caso seu MySQL utilize outro usuário ou senha, altere os valores correspondentes.
+
+### 5. Executar as migrations
+
+Com o banco de dados criado e configurado, execute:
+
+```bash
+php artisan migrate
+```
+
+Esse comando cria as tabelas necessárias para o funcionamento do sistema.
+
+### 6. Criar o link de armazenamento
+
+Execute:
+
+```bash
+php artisan storage:link
+```
+
+Esse comando permite acessar os arquivos enviados para o armazenamento público da aplicação.
+
+### 7. Iniciar o projeto
+
+Abra dois terminais na pasta do projeto.
+
+**Terminal 1 — Servidor Laravel:**
+
+```bash
+php artisan serve
+```
+
+**Terminal 2 — Vite:**
+
+```bash
+npm run dev
+```
+
+### 8. Acessar a aplicação
+
+Abra o navegador e acesse:
+
+```text
+http://127.0.0.1:8000
+```
+
+Ou:
+
+```text
+http://localhost:8000
+```
+
+**Observação:** o comando `php artisan serve` inicia o servidor de desenvolvimento do Laravel na porta 8000. Portanto, não é necessário configurar um domínio local no Apache para seguir esse procedimento.
+
+## 🎨 Identidade Visual
+
+O BarberPro possui uma identidade visual própria, baseada em tons de azul, transmitindo profissionalismo e modernidade.
+
+A interface conta com:
+
+- Tema claro e escuro.
+- Layout responsivo.
+- Painéis específicos para clientes e barbeiros.
+- Navegação organizada.
+- Logo e identidade visual próprias.
+
+## 📊 Status do Projeto
+
+**Em desenvolvimento.**
+
+O projeto está em constante evolução, recebendo melhorias e novas funcionalidades.
+
+---
+
+**BarberPro — Mais organização para barbearias, mais praticidade para clientes.**
